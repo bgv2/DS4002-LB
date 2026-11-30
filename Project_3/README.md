@@ -108,11 +108,11 @@ This launches a local/Colab web interface [3] allowing users to upload post-hurr
 
 ## License and attribution
 
-The existing [LICENSE](LICENSE) provides MIT terms for project software. Third-party imagery and annotations retain their own source conditions and attribution requirements [1], as documented in [Data/README.MD](Data/README.MD) and [REFERENCES.MD](REFERENCES.MD). GitHub access and repository visibility are managed by the group.
+The existing [LICENSE](LICENSE) provides MIT terms for project software. Third-party imagery and annotations retain their own source conditions and attribution requirements [1], as documented in [Data/README.MD](Data/README.MD). GitHub access and repository visibility are managed by the group.
 
 ## References
 
-Numbers apply to this README; Data source_ref tags follow the Data README's numbering. The extended bibliography is in [REFERENCES.MD](REFERENCES.MD).
+Numbers apply to this README; Data source_ref tags follow the Data README's numbering.
 
 [1] Rahnemoonfar, M., et al., “FloodNet: A High Resolution Aerial Imagery Dataset for Post Flood Scene Understanding,” *IEEE Access*, vol. 9, pp. 89644–89654, 2021.
 
