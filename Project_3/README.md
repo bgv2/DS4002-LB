@@ -89,7 +89,7 @@ The notebook is written for Google Colab, so these steps assume Colab.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open [colab.research.google.com](https://colab.research.google.com), choose **File > Upload notebook**, and select `Scripts/FloodNet_Data_Analysis.ipynb`. | The notebook opens. |
+| 1 | Download `Scripts/FloodNet_Data_Analysis.ipynb` from this repository. Open [colab.research.google.com](https://colab.research.google.com), choose **File > Upload notebook**, and select it. | The notebook opens. |
 | 2 | Choose **Runtime > Change runtime type** and select a GPU. | A GPU is attached. |
 | 3 | Upload `Scripts/requirements.txt` using the file panel on the left, then run `!pip install -r requirements.txt` in a cell. | Packages install at the versions we used. |
 | 3b | **If you cannot download the 13 GB dataset,** skip steps 4 and 5 and use the saved results in `Output/` instead (see the data size note). | You can check our reported numbers against `Output/Reports/summary.json` and `Output/Dataset_Tables/overall_evaluation_metrics.csv`. |
