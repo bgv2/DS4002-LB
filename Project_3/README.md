@@ -125,7 +125,6 @@ The impact score is the percent flooded, defined as flooded pixels divided by fl
 * **Resolution.** Half-resolution images may hurt small classes such as vehicles and pools.
 * **Labels.** Human annotations involve judgment.
 * **Full dataset not reproducible by everyone.** The 13 GB dataset could not be included or easily rerun by every reader. We provide checksums and all saved outputs so results can be checked without the download. If the Dropbox link does not serve a valid ZIP archive, the notebook raises an error; in that case, download FloodNet from its original source [1] and set `FLOODNET_ROOT` to the extracted folder.
-* **Colab dependency.** The notebook uses Colab paths (`/content/...`) by default and is intended to run in Google Colab.
 
 ## Future work
 
