@@ -11,17 +11,34 @@ We evaluate semantic segmentation models to identify flooded regions and compute
 
 ## Repository contents
 
-`Data/` holds dataset documentation (metadata README, data dictionary, provenance), near-duplicate pair logs, checksums, and access instructions for the external 13 GB dataset. `Scripts/` holds the source code for data preparation, training, and evaluation. `Output/` holds generated figures, data-audit tables, evaluation metrics, and reports. `Model_Checkpoints/` holds trained model files. Supporting documentation is in [Data/README.md](Data/README.md), [Scripts/README.md](Scripts/README.md), and [Output/README.md](Output/README.md).
+`Data/` holds dataset documentation (metadata README, data dictionary, provenance), near-duplicate pair logs, checksums, and access instructions for the external 13 GB dataset. `Scripts/` holds the Colab notebook that runs the data audit, training, and evaluation, plus `requirements.txt`. `Output/` holds generated figures, data-audit tables, evaluation metrics, and reports. `Model_Checkpoints/` holds trained model files. Supporting documentation is in [Data/README.md](Data/README.md), [Scripts/README.md](Scripts/README.md), and [Output/README.md](Output/README.md).
+
+## Data size and access note
+
+The FloodNet dataset is about 13 GB (2,343 images with masks) and **cannot be stored in this repository** because of GitHub's file size limits. We also did not host a copy ourselves. Anyone who cannot download or extract the full dataset (for example, because of limited disk space, storage, or time) can still check our work in two ways:
+
+1. **Inspect the saved results.** Every result we report is saved in `Output/` (tables, figures, and reports), and `Data/checksums.json` lists the file checksums for the dataset we used. You can compare these against your own copy of FloodNet without rerunning the analysis.
+2. **Run only the parts that fit.** [FILL IN: only keep this if true, e.g. "The data audit cells can be run on a sample of the images by setting `FLOODNET_ROOT` to a folder containing a few image/mask pairs. Training and the reported mIoU require the full dataset." Otherwise delete this item.]
+
+Full reproduction requires the complete dataset, about 26 GB of free disk space (the ZIP plus the extracted files), and a GPU for training. See Section 3 for the steps.
 
 ## 1. Software and platform
 
-The analysis was run on Google Colab (Linux, Ubuntu) with Python 3.10+ and a GPU (Colab [FILL IN: T4 / A100]) for training. Required add-on packages: PyTorch and torchvision, `segmentation_models_pytorch` [3], NumPy, pandas, SciPy, scikit-learn, Matplotlib, Pillow, and OpenCV. The data audit alone needs only NumPy, pandas, Matplotlib, and Pillow, and runs without a GPU. It also uses `wget` to download the dataset (preinstalled on Colab). Install the packages with:
+The analysis was run on Google Colab (Linux, Ubuntu) with Python [FILL IN: version, from `!python --version`] and a GPU (Colab [FILL IN: T4 / A100]) for training. The data audit alone needs no GPU.
+
+Required add-on packages: PyTorch and torchvision, `segmentation_models_pytorch` [3], NumPy, pandas, SciPy, scikit-learn, Matplotlib, Pillow, and OpenCV. The notebook also uses `wget` to download the dataset (preinstalled on Colab). Install the latest versions of the packages with:
 
 ```bash
 python -m pip install torch torchvision segmentation-models-pytorch numpy pandas scipy scikit-learn matplotlib pillow opencv-python
 ```
 
-Use `python3` instead of `python` if your environment requires it.
+The exact versions of all packages used are listed in [`Scripts/requirements.txt`](Scripts/requirements.txt). To install those exact versions instead, run:
+
+```bash
+python -m pip install -r Scripts/requirements.txt
+```
+
+Use these versions if you want to reproduce our numbers as closely as possible, since newer or older versions of PyTorch and `segmentation_models_pytorch` may give slightly different results. Use `python3` instead of `python` if your environment requires it.
 
 ## 2. Documentation map
 
@@ -65,28 +82,29 @@ Project_3/
 ├── REFERENCES.md
 └── Scripts/
     ├── README.md
-    ├── 01_data_preprocessing.py
-    └── [FILL IN: training/evaluation notebook or script name]
+    ├── FloodNet_Data_Analysis.ipynb
+    └── requirements.txt
 ```
 
-The raw dataset (about 13 GB) is too large for GitHub and is accessed externally via Dropbox (see `Data/raw/raw_data_pointers.txt`). Only keep lines for files that are actually in the repository.
+The raw dataset (about 13 GB) is not in the repository; see the data size note above and `Data/raw/raw_data_pointers.txt`. The notebook writes all of its results into one output folder; the files were then sorted into the `Output/` subfolders shown above.
 
 ## 3. Instructions for reproducing the results
 
-The code is written for Google Colab, so these steps assume Colab.
+The notebook is written for Google Colab, so these steps assume Colab.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open [colab.research.google.com](https://colab.research.google.com), create a notebook, and set **Runtime > Change runtime type** to a GPU. | A GPU is attached. |
-| 2 | Upload the files in `Scripts/` using the file panel on the left. | Files appear under `/content/`. |
-| 3 | Run `!pip install torch torchvision segmentation-models-pytorch numpy pandas scipy scikit-learn matplotlib pillow opencv-python`. | Packages install or report "already satisfied". |
-| 4 | Run `%run 01_data_preprocessing.py`. Allow Google Drive access when prompted. | Downloads the 13 GB dataset from the [project Dropbox link](https://www.dropbox.com/scl/fo/k33qdif15ns2qv2jdxvhx/ANGaa8iPRhvlrvcKXjnmNRc?rlkey=ao2493wzl1cltonowjdbrnp7f&dl=1), extracts it, and writes the audit tables and figures. The audit finds 2,343 image-mask pairs, 0 corrupt files, and 72 candidate cross-split near-duplicate pairs. |
-| 5 | Run [FILL IN: training/evaluation script or notebook name]. | Trains the ResNet-34 and ResNet-18 U-Nets on 512 × 512 tiles of half-resolution images, tunes on validation, scores the test split once, and saves checkpoints, per-class IoU, and overall metrics. |
-| 6 | Compare your results with ours. | Test mIoU of about 0.311 (ResNet-34) and 0.257 (ResNet-18); see the results table below. |
+| 1 | Open [colab.research.google.com](https://colab.research.google.com), choose **File > Upload notebook**, and select `Scripts/FloodNet_Data_Analysis.ipynb`. | The notebook opens. |
+| 2 | Choose **Runtime > Change runtime type** and select a GPU. | A GPU is attached. |
+| 3 | Upload `Scripts/requirements.txt` using the file panel on the left, then run `!pip install -r requirements.txt` in a cell. | Packages install at the versions we used. |
+| 3b | **If you cannot download the 13 GB dataset,** skip steps 4 and 5 and use the saved results in `Output/` instead (see the data size note). | You can check our reported numbers against `Output/Reports/summary.json` and `Output/Dataset_Tables/overall_evaluation_metrics.csv`. |
+| 4 | Run the first cell (setup). Allow Google Drive access when prompted. | Downloads the 13 GB dataset from the [project Dropbox link](https://www.dropbox.com/scl/fo/k33qdif15ns2qv2jdxvhx/ANGaa8iPRhvlrvcKXjnmNRc?rlkey=ao2493wzl1cltonowjdbrnp7f&dl=1), extracts it, and prints `data: <path>` and `outputs: <path>`. |
+| 5 | Choose **Runtime > Run all** (or run the remaining cells in order). | Runs the data audit (2,343 image-mask pairs, 0 corrupt files, 72 candidate cross-split near-duplicate pairs), then trains the ResNet-34 and ResNet-18 U-Nets on 512 × 512 tiles of half-resolution images, tunes on validation, scores the test split once, and writes the tables, figures, checkpoints, and reports. |
+| 6 | Compare your results with ours. | Test mIoU of about 0.311 (ResNet-34) and 0.257 (ResNet-18), matching the results table below. |
 
-**Time and space:** The download and extraction need about 26 GB of free disk space and take [FILL IN] minutes. Training took about [FILL IN] hours on [FILL IN GPU]. If the runtime disconnects, rerun the download cell; `wget` resumes.
+**Time and space:** The download and extraction need about 26 GB of free disk space and take about [FILL IN] minutes. Training took about [FILL IN] hours on [FILL IN: GPU]. If the runtime disconnects, rerun the setup cell; `wget` resumes a partial download.
 
-**Reproducibility notes:** The script uses a fixed random seed (4002). Checksums are in `Data/checksums.json`. Near-duplicate candidates were flagged using an image-hash Hamming distance threshold of 8 and are candidates for review, not confirmed duplicates. Results may differ slightly on different GPUs or library versions.
+**Reproducibility notes:** The notebook uses a fixed random seed (4002). Checksums are in `Data/checksums.json`. Near-duplicate candidates were flagged using an image-hash Hamming distance threshold of 8 and are candidates for review, not confirmed duplicates. Results may differ slightly on different GPUs or library versions.
 
 ## Results
 
@@ -102,16 +120,17 @@ The impact score is the percent flooded, defined as flooded pixels divided by fl
 ## Deviations from the plan (MI2)
 
 1. **Impact score definition.** MI2 registered separate building and road percent-flooded scores with category cutoffs of 20% and 50%. The notebook scored whole-image percent flooded (flooded buildings, roads, and water) with cutoffs of 10% and 30%. We therefore did not measure the building-only error goal (within 10 points) as registered and cannot claim it.
-2. **Scripts.** The audit, training, and evaluation are combined into [FILL IN: number] files rather than separate scripts per stage.
+2. **Single notebook.** The data audit, training, and evaluation are combined in one Colab notebook (`FloodNet_Data_Analysis.ipynb`) rather than separate scripts per stage.
 
 ## Decisions and limitations
 
-* **Official splits kept.** We kept FloodNet's published train/validation/test split and documented 72 candidate near-duplicate pairs across splits, because flight IDs needed to group adjacent frames are unavailable. Test scores may therefore be optimistic.
+* **Official splits kept.** We kept FloodNet's published train/validation/test split and documented 72 candidate near-duplicate pairs across splits, because the flight IDs needed to group adjacent frames are unavailable. Test scores may therefore be optimistic.
 * **Rare classes.** Flooded buildings are only 1.84% of pixels, and 56% of images contain no buildings. The model did not learn flooded buildings or roads.
 * **One storm.** All data come from Hurricane Harvey, so results may not carry over to other storms.
 * **Resolution.** Half-resolution images may hurt small classes such as vehicles and pools.
 * **Labels.** Human annotations involve judgment.
-* **External data hosting.** The 13 GB dataset is not in the repository; see [Data/README.md](Data/README.md).
+* **Full dataset not reproducible by everyone.** The 13 GB dataset could not be included or easily rerun by every reader. We provide checksums and all saved outputs so results can be checked without the download. If the Dropbox link does not serve a valid ZIP archive, the notebook raises an error; in that case, download FloodNet from its original source [1] and set `FLOODNET_ROOT` to the extracted folder.
+* **Colab dependency.** The notebook uses Colab paths (`/content/...`) by default and is intended to run in Google Colab.
 
 ## Future work
 
