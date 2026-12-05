@@ -100,4 +100,4 @@ Column-level definitions for `image_level_stats.csv` are in `data_dictionary.csv
 
 [1] M. Rahnemoonfar et al., "FloodNet: A High Resolution Aerial Imagery Dataset for Post Flood Scene Understanding," *IEEE Access*, vol. 9, pp. 89644-89654, 2021.
 
-[2] Linux Foundation, "Community Data License Agreement - Permissive, Version 1.0." [Online]. Available:
+[2] Linux Foundation, "Community Data License Agreement - Permissive, Version 1.0." [Online]. Available: https://cdla.dev/permissive-1-0/. Accessed: Dec. 4, 2026.
