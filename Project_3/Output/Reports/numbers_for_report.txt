@@ -1,0 +1,21 @@
+
+NUMBERS FOR THE REPORT
+
+Data summary and provenance
+  Date this was run: 2026-11-12 (use the real download date in the doc)
+  Image/mask pairs: 2343
+  Train / val / test: 1445 / 450 / 448
+  Most common image size: 4000 x 3000
+  Unpaired files: 0, corrupt pairs: 0, out-of-range masks: 0, size mismatches: 0
+
+Exploratory question
+  Flooded buildings 1.84% of pixels, non-flooded buildings 3.18%
+  Flooded roads 2.97%, non-flooded roads 5.59%
+  Vehicles 0.18%, pools 0.20%
+  Biggest classes: Grass 55.2%, Tree 17.8%, Water 11.1%
+  Images with flooded buildings: 10.5%, flooded roads: 11.3%
+
+Unknowns
+  Possible cross-split near-duplicate pairs: 72
+
+Outputs saved to /content/drive/MyDrive/floodnet_outputs
