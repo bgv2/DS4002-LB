@@ -1,1 +1,17 @@
+FloodNet Supervised v1.0 -- NOT stored in this repository (about 13 GB).
 
+Source paper: M. Rahnemoonfar et al., "FloodNet: A High Resolution Aerial
+Imagery Dataset for Post Flood Scene Understanding," IEEE Access, vol. 9,
+pp. 89644-89654, 2021.
+
+Download link used by our notebook (Dropbox shared folder):
+https://www.dropbox.com/scl/fo/k33qdif15ns2qv2jdxvhx/ANGaa8iPRhvlrvcKXjnmNRc?rlkey=ao2493wzl1cltonowjdbrnp7f&dl=1
+
+Data audit run date: 2026-12-02
+Expected size: about 13 GB (about 26 GB of free disk space needed to download and extract)
+Expected contents: train / val / test folders with 1,445 / 450 / 448 images and masks
+Verify your copy with the file checksums in Data/checksums.json
+
+If the Dropbox link does not serve a valid ZIP archive, download FloodNet from
+its original source (see the paper above) and set the environment variable
+FLOODNET_ROOT to the extracted folder before running the notebook.
