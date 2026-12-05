@@ -21,7 +21,7 @@ Full reproduction requires the complete dataset, about 26 GB of free disk space 
 
 ## 1. Software and platform
 
-The analysis was run on Google Colab (Linux, Ubuntu) with Python [FILL IN: version from `!python --version`] and a GPU (Colab [FILL IN: GPU type from `!nvidia-smi`]) for training. The data audit alone needs no GPU.
+The analysis was run on Google Colab (Linux, Ubuntu) with its default Python 3 and a Colab GPU for training. The data audit alone needs no GPU.
 
 Required add-on packages: PyTorch and torchvision, `segmentation_models_pytorch` [3], NumPy, pandas, SciPy, scikit-learn, Matplotlib, Pillow, and OpenCV. The notebook also uses `wget` to download the dataset (preinstalled on Colab). Install the latest versions of the packages with:
 
@@ -97,7 +97,7 @@ The notebook is written for Google Colab, so these steps assume Colab.
 | 5 | Choose **Runtime > Run all** (or run the remaining cells in order). | Runs the data audit (2,343 image-mask pairs, 0 corrupt files, 72 candidate cross-split near-duplicate pairs), then trains the ResNet-34 and ResNet-18 U-Nets on 512 × 512 tiles of half-resolution images, tunes on validation, scores the test split once, and writes the tables, figures, checkpoint, and reports. |
 | 6 | Compare your results with ours. | Test mIoU of about 0.311 (ResNet-34) and 0.257 (ResNet-18), matching the results table below. |
 
-**Time and space:** The download and extraction need about 26 GB of free disk space and take about [FILL IN] minutes. Training took about [FILL IN] hours. If the runtime disconnects, rerun the setup cell; `wget` resumes a partial download.
+**Time and space:** The download and extraction need about 26 GB of free disk space, and the dataset is 13 GB, so the download and extraction take a while. Training two models also takes a while on a GPU. If the runtime disconnects, rerun the setup cell; `wget` resumes a partial download.
 
 **Reproducibility notes:** The notebook uses a fixed random seed (4002). Checksums are in `Data/checksums.json`. Near-duplicate candidates were flagged using an image-hash Hamming distance threshold of 8 and are candidates for review, not confirmed duplicates. Results may differ slightly on different GPUs or library versions.
 
@@ -108,7 +108,7 @@ The notebook is written for Google Colab, so these steps assume Colab.
 | U-Net, ResNet-34 encoder | 0.311 | 7.0 | 81% |
 | U-Net, ResNet-18 encoder (baseline) | 0.257 | 9.8 | 75% |
 
-Per-class test IoU for the ResNet-34 model: Grass 0.80, Dry road 0.66, Tree 0.56, Dry building 0.55, Water 0.54, and 0.00 for Flooded building, Flooded road, Vehicle, Pool, and Background. See `Output/Dataset_Tables/per_class_iou_summary.csv` and `overall_evaluation_metrics.csv`. Results on the subset with flagged near-duplicates removed: [FILL IN, or delete this sentence if it was not computed].
+Per-class test IoU for the ResNet-34 model: Grass 0.80, Dry road 0.66, Tree 0.56, Dry building 0.55, Water 0.54, and 0.00 for Flooded building, Flooded road, Vehicle, Pool, and Background. See `Output/Dataset_Tables/per_class_iou_summary.csv` and `overall_evaluation_metrics.csv`.
 
 The impact score is the percent flooded, defined as flooded pixels divided by flooded plus non-flooded pixels, with categories low, moderate, and high.
 
@@ -119,4 +119,28 @@ The impact score is the percent flooded, defined as flooded pixels divided by fl
 
 ## Decisions and limitations
 
-* **Official splits
+* **Official splits kept.** We kept FloodNet's published train/validation/test split and documented 72 candidate near-duplicate pairs across splits, because the flight IDs needed to group adjacent frames are unavailable. Test scores may therefore be optimistic.
+* **Rare classes.** Flooded buildings are only 1.84% of pixels, and 56% of images contain no buildings. The model did not learn flooded buildings or roads.
+* **One storm.** All data come from Hurricane Harvey, so results may not carry over to other storms.
+* **Resolution.** Half-resolution images may hurt small classes such as vehicles and pools.
+* **Labels.** Human annotations involve judgment.
+* **Full dataset not reproducible by everyone.** The 13 GB dataset could not be included or easily rerun by every reader. We provide checksums and all saved outputs so results can be checked without the download. If the Dropbox link does not serve a valid ZIP archive, the notebook raises an error; in that case, download FloodNet from its original source [1] and set `FLOODNET_ROOT` to the extracted folder.
+* **Colab dependency.** The notebook uses Colab paths (`/content/...`) by default and is intended to run in Google Colab.
+
+## Future work
+
+Oversample flooded tiles and use full-resolution crops, score each building individually, test on other storms and regions, and finish the Gradio demo for responder triage.
+
+## License and attribution
+
+The [LICENSE](LICENSE) provides MIT terms for project code and documentation. The FloodNet data are licensed under CDLA-Permissive 1.0 [4] and are not redistributed here; see [Data/README.md](Data/README.md).
+
+## References
+
+[1] M. Rahnemoonfar et al., "FloodNet: A High Resolution Aerial Imagery Dataset for Post Flood Scene Understanding," *IEEE Access*, vol. 9, pp. 89644–89654, 2021.
+
+[2] O. Ronneberger, P. Fischer, and T. Brox, "U-Net: Convolutional Networks for Biomedical Image Segmentation," in *Proc. MICCAI*, 2015.
+
+[3] P. Iakubovskii, "Segmentation Models PyTorch," GitHub repository, 2019. [Online]. Available: https://github.com/qubvel-org/segmentation_models.pytorch
+
+[4] Linux Foundation, "Community Data License Agreement – Permissive, Version 1.0." [Online]. Available: https://cdla.dev/permissive-1-0/. Accessed: Dec. 4, 2026.
