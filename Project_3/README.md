@@ -63,16 +63,13 @@ Project_3/
 │   │   ├── class_distribution_by_split.csv
 │   │   ├── corrupt_files.csv
 │   │   ├── image_level_stats.csv
-│   │   ├── overall_evaluation_metrics.csv
 │   │   ├── pair_inventory.csv
 │   │   ├── pairing_problems.csv
-│   │   ├── per_class_iou_summary.csv
 │   │   └── possible_cross_split_duplicates.csv
 │   ├── EDA_Figures/
 │   │   ├── fig1_class_distribution.png
 │   │   ├── fig2_sample_image_mask.png
-│   │   ├── fig3_percent_flooded.png
-│   │   └── segmentation_examples.png
+│   │   └── fig3_percent_flooded.png
 │   ├── README.md
 │   └── Reports/
 │       ├── numbers_for_report.txt
@@ -85,7 +82,7 @@ Project_3/
     └── requirements.txt
 ```
 
-The raw dataset (about 13 GB) is not in the repository; see the data size note above and `Data/raw/raw_data_pointers.txt`. The notebook writes all of its results into one output folder; the files were then sorted into the `Output/` subfolders shown above.
+The raw dataset (about 13 GB) is not in the repository; see the data size note above. The notebook writes all of its results into one output folder; the files were then sorted into the `Output/` subfolders shown above.
 
 ## 3. Instructions for reproducing the results
 
