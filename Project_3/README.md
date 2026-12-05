@@ -7,11 +7,11 @@
 
 We evaluate semantic segmentation models to identify flooded regions and compute flood impact scores from post-hurricane aerial imagery. The study uses the FloodNet Supervised v1.0 dataset [1]: 2,343 drone images with pixel masks (10 classes) taken after Hurricane Harvey in Fort Bend County, Texas, about 13 GB, split 1,445 / 450 / 448 into train / validation / test. We trained a U-Net with an ImageNet-pretrained ResNet-34 encoder and compared it with a ResNet-18 baseline [2], [3], while accounting for near-duplicate leakage across splits.
 
-**Status:** The data audit, model training, and test evaluation are complete. **Our goal (test mIoU of at least 0.60) was not met:** the best model reached 0.311 test mIoU. It learned the common classes but not flooded buildings or roads. The Gradio demo is future work.
+**Status:** The data audit, model training, and test evaluation are complete. **Our goal (test mIoU of at least 0.60) was not met:** the best model reached 0.311 test mIoU. It learned the common classes but not flooded buildings or roads. A local Gradio demo is available for interactive inference.
 
 ## Repository contents
 
-`Data/` holds dataset documentation (metadata README, data dictionary, provenance), near-duplicate pair logs, checksums, and access instructions for the external 13 GB dataset. `Scripts/` holds the Colab notebook that runs the data audit, training, and evaluation, plus `requirements.txt`. `Output/` holds generated figures, data-audit tables, evaluation metrics, and reports. `Model_Checkpoints/` holds the trained model file. Supporting documentation is in [Data/README.md](Data/README.md), [Scripts/README.md](Scripts/README.md), and [Output/README.md](Output/README.md).
+`Data/` holds dataset documentation (metadata README, data dictionary, provenance), near-duplicate pair logs, checksums, and access instructions for the external 13 GB dataset. `Scripts/` holds the Colab notebook, the Gradio demo, and `requirements.txt`. `Output/` holds generated figures, data-audit tables, evaluation metrics, and reports. `Model_Checkpoints/` holds trained model files. Supporting documentation is in [Data/README.md](Data/README.md), [Scripts/README.md](Scripts/README.md), and [Output/README.md](Output/README.md).
 
 ## Data size and access note
 
@@ -23,10 +23,10 @@ Full reproduction requires the complete dataset, about 26 GB of free disk space 
 
 The analysis was run on Google Colab (Linux, Ubuntu) with its default Python 3 and a Colab GPU for training. The data audit alone needs no GPU.
 
-Required add-on packages: PyTorch and torchvision, `segmentation_models_pytorch` [3], NumPy, pandas, SciPy, scikit-learn, Matplotlib, Pillow, and OpenCV. The notebook also uses `wget` to download the dataset (preinstalled on Colab). Install the latest versions of the packages with:
+Required add-on packages: PyTorch and torchvision, `segmentation_models_pytorch` [3], NumPy, pandas, SciPy, scikit-learn, Matplotlib, Pillow, OpenCV, and Gradio. The notebook also uses `wget` to download the dataset (preinstalled on Colab). Install the latest versions of the packages with:
 
 ```bash
-python -m pip install torch torchvision segmentation-models-pytorch numpy pandas scipy scikit-learn matplotlib pillow opencv-python
+python -m pip install torch torchvision segmentation-models-pytorch numpy pandas scipy scikit-learn matplotlib pillow opencv-python gradio
 ```
 
 The exact versions of all packages used are listed in [`Scripts/requirements.txt`](Scripts/requirements.txt). To install those exact versions instead, run:
@@ -53,7 +53,10 @@ Project_3/
 │       └── raw_data_pointers.txt
 ├── LICENSE
 ├── Model_Checkpoints/
-│   └── resnet34_lr1e-04.pth
+│   ├── resnet34_lr1e-04/
+│   │   └── best.pt
+│   └── resnet34_lr3e-04/
+│       └── best.pt
 ├── Output/
 │   ├── Dataset_Tables/
 │   │   ├── class_distribution.csv
@@ -77,6 +80,7 @@ Project_3/
 ├── README.md
 └── Scripts/
     ├── README.md
+    ├── gradio_demo.py
     ├── FloodNet_Data_Analysis.ipynb
     └── requirements.txt
 ```
@@ -100,6 +104,26 @@ The notebook is written for Google Colab, so these steps assume Colab.
 **Time and space:** The download and extraction need about 26 GB of free disk space, and the dataset is 13 GB, so the download and extraction take a while. Training two models also takes a while on a GPU. If the runtime disconnects, rerun the setup cell; `wget` resumes a partial download.
 
 **Reproducibility notes:** The notebook uses a fixed random seed (4002). Checksums are in `Data/checksums.json`. Near-duplicate candidates were flagged using an image-hash Hamming distance threshold of 8 and are candidates for review, not confirmed duplicates. Results may differ slightly on different GPUs or library versions.
+
+## 4. Use the Gradio demo
+
+The demo runs locally and does not need the FloodNet dataset. It does need the trained checkpoint in `Model_Checkpoints/resnet34_lr1e-04/best.pt`.
+
+1. From the repository root, install the pinned packages:
+
+   ```bash
+   python -m pip install -r Project_3/Scripts/requirements.txt
+   ```
+
+2. Start the app:
+
+   ```bash
+   python Project_3/Scripts/gradio_demo.py
+   ```
+
+3. Open `http://127.0.0.1:7860` in a browser, upload a post-flood aerial image, and click **Analyze image**. The page returns a color overlay, a class mask, a class-color legend, the predicted flooded-area percentage, and a low/moderate/high category. The score counts flooded buildings, flooded roads, and water among all predicted non-background pixels. It is a model estimate; this model performs poorly on the rare flooded-building and flooded-road classes.
+
+The app uses CUDA when available, then Apple MPS, then CPU. Optional launch flags include `--checkpoint PATH` for another compatible checkpoint, `--host HOST` to change the bind address, and `--port PORT` to change the default port. The default binds to localhost only.
 
 ## Results
 
@@ -128,7 +152,7 @@ The impact score is the percent flooded, defined as flooded pixels divided by fl
 
 ## Future work
 
-Oversample flooded tiles and use full-resolution crops, score each building individually, test on other storms and regions, and finish the Gradio demo for responder triage.
+Oversample flooded tiles and use full-resolution crops, score each building individually, and test on other storms and regions.
 
 ## License and attribution
 
