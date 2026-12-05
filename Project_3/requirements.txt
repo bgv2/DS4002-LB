@@ -1,0 +1,20 @@
+# Core analysis and notebook environment (Python 3.10+)
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.14.1
+scikit-learn==1.5.2
+matplotlib==3.9.2
+Pillow==11.0.0
+tqdm==4.67.0
+openpyxl==3.1.5
+
+# Deep learning and semantic segmentation
+torch==2.5.1
+torchvision==0.20.1
+segmentation-models-pytorch==0.4.0
+
+# Project tooling and interactive demo
+opencv-python==4.10.0.84
+gradio==5.5.0
+jupyterlab==4.2.6
+ipykernel==6.29.5
