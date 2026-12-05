@@ -9,7 +9,7 @@ tqdm==4.67.0
 openpyxl==3.1.5
 
 # Deep learning and semantic segmentation
-torch==2.5.1
+torch==2.13.0
 torchvision==0.20.1
 segmentation-models-pytorch==0.4.0
 
