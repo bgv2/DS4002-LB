@@ -1,0 +1,26 @@
+{
+  "test_images": {
+    "n_files": 448,
+    "folder_sha256": "8fda37b03cdfae4a3ac0df74b727dc066b996f56f528d0b9c6246f5f55e4065d"
+  },
+  "test_masks": {
+    "n_files": 448,
+    "folder_sha256": "ee76ac74b10d629bfc2569a736a62d8a5afd71c6a60a863ad63d06eb7fdbecb9"
+  },
+  "train_images": {
+    "n_files": 1445,
+    "folder_sha256": "6c2bf42e3ce50efafab8083720fe5df534b93a1c0398a5f77f81532259cbbe96"
+  },
+  "train_masks": {
+    "n_files": 1445,
+    "folder_sha256": "aa94cd9b4fdafc7dca5ddaa4bc47e5fcdfb420d888604e7643ba05880f0645c9"
+  },
+  "val_images": {
+    "n_files": 450,
+    "folder_sha256": "d7b803e508bd52764d5e1f24ad7035c19abce9a71516c1280cc64cbb056434b9"
+  },
+  "val_masks": {
+    "n_files": 450,
+    "folder_sha256": "8a12f95dde555b2d8fbe52afd0498aeb1ed6a043881ed982da1f294a0d63feab"
+  }
+}

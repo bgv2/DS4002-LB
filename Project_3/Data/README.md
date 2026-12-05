@@ -66,11 +66,7 @@ FloodNet is freely downloadable from a Dropbox link provided by the authors and 
 | File | Description |
 |---|---|
 | `checksums.json` | File counts and SHA-256 checksums for the dataset folders |
-| `data_dictionary.csv` | Class dictionary and field descriptions |
 | `near_duplicate_pairs.csv` | Candidate near-duplicate image pairs across splits |
-| `provenance.json` | Source, download, and license information |
-| `quality_report.json` | Results of the data quality checks |
-| `raw/image_metadata.json` | Image metadata (size, split) |
 | `raw/raw_data_pointers.txt` | How to obtain the raw dataset |
 | `../Output/Dataset_Tables/class_distribution.csv` | Share of pixels per class |
 | `../Output/Dataset_Tables/class_distribution_by_split.csv` | Share of pixels per class in train, val, and test |
@@ -80,7 +76,7 @@ FloodNet is freely downloadable from a Dropbox link provided by the authors and 
 | `../Output/Dataset_Tables/corrupt_files.csv` | Files that could not be opened (none found) |
 | `../Output/Dataset_Tables/possible_cross_split_duplicates.csv` | Near-duplicate candidates across splits |
 
-Column-level definitions for `image_level_stats.csv` are in `data_dictionary.csv`.
+The class-label meanings are listed above. Column names in `image_level_stats.csv` describe image dimensions, split, and pixel-level class counts/shares.
 
 ## Explanatory Plots
 

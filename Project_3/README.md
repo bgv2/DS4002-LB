@@ -44,12 +44,8 @@ Project_3/
 ├── Data/
 │   ├── README.md
 │   ├── checksums.json
-│   ├── data_dictionary.csv
 │   ├── near_duplicate_pairs.csv
-│   ├── provenance.json
-│   ├── quality_report.json
 │   └── raw/
-│       ├── image_metadata.json
 │       └── raw_data_pointers.txt
 ├── LICENSE
 ├── Model_Checkpoints/
