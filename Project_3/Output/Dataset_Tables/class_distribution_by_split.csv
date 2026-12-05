@@ -1,0 +1,11 @@
+,test,train,val
+Background,2.143,1.735,2.284
+Building-flooded,1.868,1.79,1.989
+Building-non-flooded,3.392,3.217,2.834
+Road-flooded,2.529,3.142,2.841
+Road-non-flooded,5.904,5.43,5.791
+Water,10.914,11.121,11.294
+Tree,17.842,17.463,18.662
+Vehicle,0.165,0.183,0.177
+Pool,0.192,0.208,0.193
+Grass,55.051,55.711,53.936

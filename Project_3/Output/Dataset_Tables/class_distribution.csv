@@ -1,0 +1,11 @@
+,pixel_share_pct,pct_images_containing
+Background,1.919,7.3
+Building-flooded,1.843,10.5
+Building-non-flooded,3.177,37.6
+Road-flooded,2.967,11.3
+Road-non-flooded,5.59,50.1
+Water,11.114,45.2
+Tree,17.766,80.3
+Vehicle,0.179,34.7
+Pool,0.202,22.7
+Grass,55.244,92.2
