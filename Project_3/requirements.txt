@@ -15,6 +15,6 @@ segmentation-models-pytorch==0.4.0
 
 # Project tooling and interactive demo
 opencv-python==4.10.0.84
-gradio==5.5.0
+gradio==6.16.0
 jupyterlab==4.2.6
 ipykernel==6.29.5
