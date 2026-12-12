@@ -11,7 +11,7 @@ We evaluate semantic segmentation models to identify flooded regions and compute
 
 ## Repository contents
 
-`Data/` holds dataset documentation (metadata README, data dictionary, provenance), near-duplicate pair logs, checksums, and access instructions for the external 13 GB dataset. `Scripts/` holds the Colab notebook, the Gradio demo, and `requirements.txt`. `Output/` holds generated figures, data-audit tables, evaluation metrics, and reports. `Model_Checkpoints/` holds trained model files. Supporting documentation is in [Data/README.md](Data/README.md), [Scripts/README.md](Scripts/README.md), and [Output/README.md](Output/README.md).
+`Data/` holds dataset documentation (metadata README, data dictionary, provenance), near-duplicate pair logs, checksums, and access instructions for the external 13 GB dataset. `Scripts/` holds two Colab notebooks (data audit and U-Net training/evaluation), the Gradio demo, and `requirements.txt`. `Output/` holds generated figures, data-audit tables, evaluation metrics, and reports. `Model_Checkpoints/` holds trained model files. Supporting documentation is in [Data/README.md](Data/README.md), [Scripts/README.md](Scripts/README.md), and [Output/README.md](Output/README.md).
 
 ## Data size and access note
 
@@ -75,28 +75,29 @@ Project_3/
     ├── README.md
     ├── gradio_demo.py
     ├── FloodNet_Data_Analysis.ipynb
+    ├── floodnet_unet_analysis.ipynb
     └── requirements.txt
 ```
 
-The raw dataset (about 13 GB) is not in the repository; see the data size note above. The notebook writes all of its results into one output folder; the files were then sorted into the `Output/` subfolders shown above.
+The raw dataset (about 13 GB) is not in the repository; see the data size note above. The notebooks write results to an output folder; the files were then sorted into the `Output/` subfolders shown above.
 
 ## 3. Instructions for reproducing the results
 
-The notebook is written for Google Colab, so these steps assume Colab.
+The notebooks are written for Google Colab, so these steps assume Colab. Run the data audit notebook for audit outputs, and the U-Net notebook for model training and evaluation.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Download `Scripts/FloodNet_Data_Analysis.ipynb` from this repository. Open [colab.research.google.com](https://colab.research.google.com), choose **File > Upload notebook**, and select it. | The notebook opens. |
+| 1 | Download `Scripts/FloodNet_Data_Analysis.ipynb` and `Scripts/floodnet_unet_analysis.ipynb` from this repository. Open each in [colab.research.google.com](https://colab.research.google.com) using **File > Upload notebook**. | Both notebooks open. |
 | 2 | Choose **Runtime > Change runtime type** and select a GPU. | A GPU is attached. |
 | 3 | Upload `Scripts/requirements.txt` using the file panel on the left, then run `!pip install -r requirements.txt` in a cell. | Packages install at the versions we used. |
 | 3b | **If you cannot download the 13 GB dataset,** skip steps 4 and 5 and use the saved results in `Output/` instead (see the data size note). | You can check our reported numbers against `Output/Reports/summary.json` and `Output/Dataset_Tables/overall_evaluation_metrics.csv`. |
 | 4 | Run the first cell (setup). Allow Google Drive access when prompted. | Downloads the 13 GB dataset from the [Dropbox link](https://www.dropbox.com/scl/fo/k33qdif15ns2qv2jdxvhx/ANGaa8iPRhvlrvcKXjnmNRc?rlkey=ao2493wzl1cltonowjdbrnp7f&dl=1), extracts it, and prints `data: <path>` and `outputs: <path>`. |
-| 5 | Choose **Runtime > Run all** (or run the remaining cells in order). | Runs the data audit (2,343 image-mask pairs, 0 corrupt files, 72 candidate cross-split near-duplicate pairs), then trains the ResNet-34 and ResNet-18 U-Nets on 512 × 512 tiles of half-resolution images, tunes on validation, scores the test split once, and writes the tables, figures, checkpoint, and reports. |
+| 5 | Run `FloodNet_Data_Analysis.ipynb` for the audit, then run `floodnet_unet_analysis.ipynb` for model training and evaluation. In each, choose **Runtime > Run all** (or run the cells in order). | The audit checks 2,343 image-mask pairs, corrupt files, and candidate near-duplicates. The U-Net notebook trains the ResNet-34 and ResNet-18 models, tunes on validation, scores the test split, and writes model results. |
 | 6 | Compare your results with ours. | Test mIoU of about 0.311 (ResNet-34) and 0.257 (ResNet-18), matching the results table below. |
 
 **Time and space:** The download and extraction need about 26 GB of free disk space, and the dataset is 13 GB, so the download and extraction take a while. Training two models also takes a while on a GPU. If the runtime disconnects, rerun the setup cell; `wget` resumes a partial download.
 
-**Reproducibility notes:** The notebook uses a fixed random seed (4002). Checksums are in `Data/checksums.json`. Near-duplicate candidates were flagged using an image-hash Hamming distance threshold of 8 and are candidates for review, not confirmed duplicates. Results may differ slightly on different GPUs or library versions.
+**Reproducibility notes:** The notebooks use fixed random seeds. Checksums are in `Data/checksums.json`. Near-duplicate candidates were flagged using an image-hash Hamming distance threshold of 8 and are candidates for review, not confirmed duplicates. Results may differ slightly on different GPUs or library versions.
 
 ## 4. Use the Gradio demo
 
@@ -132,7 +133,7 @@ For model evaluation, whole-image percent flooded is the share of non-background
 ## Deviations from the plan (MI2)
 
 1. **Impact score definition.** MI2 registered separate building and road percent-flooded scores with category cutoffs of 20% and 50%. The data audit uses those cutoffs per object type. Model evaluation instead scored whole-image percent flooded (flooded buildings, roads, and water among non-background pixels) with cutoffs of 10% and 30%. Because the model score has a different scope and denominator, we did not measure the registered building-only error goal (within 10 points) and cannot claim it.
-2. **Single notebook.** The data audit, training, and evaluation are combined in one Colab notebook (`FloodNet_Data_Analysis.ipynb`) rather than separate scripts per stage.
+2. **Separate analysis notebooks.** Data auditing is in `FloodNet_Data_Analysis.ipynb`; model training and evaluation are in `floodnet_unet_analysis.ipynb`.
 
 ## Decisions and limitations
 
