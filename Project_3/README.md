@@ -127,11 +127,11 @@ The app uses CUDA when available, then Apple MPS, then CPU. Optional launch flag
 
 Per-class test IoU for the ResNet-34 model: Grass 0.80, Dry road 0.66, Tree 0.56, Dry building 0.55, Water 0.54, and 0.00 for Flooded building, Flooded road, Vehicle, Pool, and Background. See `Output/Dataset_Tables/per_class_iou_summary.csv` and `overall_evaluation_metrics.csv`.
 
-The impact score is the percent flooded, defined as flooded pixels divided by flooded plus non-flooded pixels, with categories low, moderate, and high.
+For model evaluation, whole-image percent flooded is the share of non-background pixels labeled as flooded building, flooded road, or water. Its categories are low (<10%), moderate (10% to <30%), and high (≥30%). The data audit separately reports building-only and road-only percentages, each defined as flooded pixels divided by flooded plus non-flooded pixels for that object type, with low (<20%), moderate (20-50% inclusive), and high (>50%) categories. These scores have different denominators and answer different questions.
 
 ## Deviations from the plan (MI2)
 
-1. **Impact score definition.** MI2 registered separate building and road percent-flooded scores with category cutoffs of 20% and 50%. The notebook scored whole-image percent flooded (flooded buildings, roads, and water) with cutoffs of 10% and 30%. We therefore did not measure the building-only error goal (within 10 points) as registered and cannot claim it.
+1. **Impact score definition.** MI2 registered separate building and road percent-flooded scores with category cutoffs of 20% and 50%. The data audit uses those cutoffs per object type. Model evaluation instead scored whole-image percent flooded (flooded buildings, roads, and water among non-background pixels) with cutoffs of 10% and 30%. Because the model score has a different scope and denominator, we did not measure the registered building-only error goal (within 10 points) and cannot claim it.
 2. **Single notebook.** The data audit, training, and evaluation are combined in one Colab notebook (`FloodNet_Data_Analysis.ipynb`) rather than separate scripts per stage.
 
 ## Decisions and limitations

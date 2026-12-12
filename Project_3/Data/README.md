@@ -6,7 +6,7 @@ This file documents the data used in this project (metadata). It is up to date w
 
 ## Data Summary
 
-Our dataset contains 2,343 high-resolution drone images of Hurricane Harvey flooding, each paired with a pixel-level mask covering 10 classes, including flooded and non-flooded buildings and roads. Images are about 4000 x 3000 pixels. The images come in official training (1,445), validation (450), and test (448) sets, which we kept unchanged. We resized and cropped the images, trained a U-Net to predict a class for every pixel, and converted the predicted masks into percent-flooded values and a low, moderate, or high flood impact score. The project tests whether segmentation can produce a reliable score, not whether it can assess damage in general. Results apply to Harvey imagery from Fort Bend County, Texas, and nearby areas, and may not carry over to other storms or regions; human-drawn labels may also contain errors.
+Our dataset contains 2,343 high-resolution drone images of Hurricane Harvey flooding, each paired with a pixel-level mask covering 10 classes, including flooded and non-flooded buildings and roads. Images are about 4000 x 3000 pixels. The images come in official training (1,445), validation (450), and test (448) sets, which we kept unchanged. We resized and cropped the images and trained a U-Net to predict a class for every pixel. The data audit reports separate building and road impact categories, while model evaluation reports a whole-image flood score; these are distinct measures and use different cutoffs (details below). The project tests whether segmentation can produce a reliable score, not whether it can assess damage in general. Results apply to Harvey imagery from Fort Bend County, Texas, and nearby areas, and may not carry over to other storms or regions; human-drawn labels may also contain errors.
 
 The dataset is about 13 GB, so we did not download it to our own computers. It is hosted by the authors on Dropbox (the link is on the authors' GitHub page above), and we access it by loading it into temporary storage in Google Colab. The raw images and masks are **not** in this repository; see `raw/raw_data_pointers.txt`. Our notebook and results are kept in this GitHub repository, shared with the group members and instructor.
 
@@ -17,7 +17,7 @@ Key facts from our data audit (run on 2026-12-02):
 - **Images without objects:** 1,314 of 2,343 (56%) contain no buildings, and 925 (39%) contain no roads. Only 14 of the 1,029 images with buildings are moderately flooded.
 - **Possible near-duplicates:** 72 candidate pairs across splits (see Provenance).
 
-Image-level impact categories by split (number of images; low is under 20% flooded, moderate 20-50%, high over 50%):
+Audit impact categories by split for buildings and roads separately (number of images; percent flooded is flooded pixels divided by flooded plus non-flooded pixels for that object type; low is under 20%, moderate is 20-50% inclusive, high is over 50%). These are ground-truth audit summaries. Model evaluation uses a separate whole-image measure and 10%/30% cutoffs; see the project README's impact-score definition and deviation note.
 
 | Split | Building: high | low | moderate | no object | Road: high | low | moderate | no object |
 |---|---|---|---|---|---|---|---|---|
