@@ -90,7 +90,7 @@ The notebooks are written for Google Colab, so these steps assume Colab. Run the
 | 1 | Download `Scripts/FloodNet_Data_Analysis.ipynb` and `Scripts/floodnet_unet_analysis.ipynb` from this repository. Open each in [colab.research.google.com](https://colab.research.google.com) using **File > Upload notebook**. | Both notebooks open. |
 | 2 | Choose **Runtime > Change runtime type** and select a GPU. | A GPU is attached. |
 | 3 | Upload `Scripts/requirements.txt` using the file panel on the left, then run `!pip install -r requirements.txt` in a cell. | Packages install at the versions we used. |
-| 3b | **If you cannot download the 13 GB dataset,** skip steps 4 and 5 and use the saved results in `Output/` instead (see the data size note). | You can check our reported numbers against `Output/Reports/summary.json` and `Output/Dataset_Tables/overall_evaluation_metrics.csv`. |
+| 3b | **If you cannot download the 13 GB dataset,** skip steps 4 and 5 and use the saved results in `Output/` instead (see the data size note). | Results match our output. |
 | 4 | Run the first cell (setup). Allow Google Drive access when prompted. | Downloads the 13 GB dataset from the [Dropbox link](https://www.dropbox.com/scl/fo/k33qdif15ns2qv2jdxvhx/ANGaa8iPRhvlrvcKXjnmNRc?rlkey=ao2493wzl1cltonowjdbrnp7f&dl=1), extracts it, and prints `data: <path>` and `outputs: <path>`. |
 | 5 | Run `FloodNet_Data_Analysis.ipynb` for the audit, then run `floodnet_unet_analysis.ipynb` for model training and evaluation. In each, choose **Runtime > Run all** (or run the cells in order). | The audit checks 2,343 image-mask pairs, corrupt files, and candidate near-duplicates. The U-Net notebook trains the ResNet-34 and ResNet-18 models, tunes on validation, scores the test split, and writes model results. |
 | 6 | Compare your results with ours. | Test mIoU of about 0.311 (ResNet-34) and 0.257 (ResNet-18), matching the results table below. |
@@ -126,7 +126,7 @@ The app uses CUDA when available, then Apple MPS, then CPU. Optional launch flag
 | U-Net, ResNet-34 encoder | 0.311 | 7.0 | 81% |
 | U-Net, ResNet-18 encoder (baseline) | 0.257 | 9.8 | 75% |
 
-Per-class test IoU for the ResNet-34 model: Grass 0.80, Dry road 0.66, Tree 0.56, Dry building 0.55, Water 0.54, and 0.00 for Flooded building, Flooded road, Vehicle, Pool, and Background. See `Output/Dataset_Tables/per_class_iou_summary.csv` and `overall_evaluation_metrics.csv`.
+Per-class test IoU for the ResNet-34 model: Grass 0.80, Dry road 0.66, Tree 0.56, Dry building 0.55, Water 0.54, and 0.00 for Flooded building, Flooded road, Vehicle, Pool, and Background.
 
 For model evaluation, whole-image percent flooded is the share of non-background pixels labeled as flooded building, flooded road, or water. Its categories are low (<10%), moderate (10% to <30%), and high (≥30%). The data audit separately reports building-only and road-only percentages, each defined as flooded pixels divided by flooded plus non-flooded pixels for that object type, with low (<20%), moderate (20-50% inclusive), and high (>50%) categories. These scores have different denominators and answer different questions.
 
